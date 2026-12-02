@@ -1,0 +1,60 @@
+name: Branch policy
+run-name: >-
+  ${{ format('[PR #{0}] [{1} {2}] {3}', github.event.number,
+  github.event.action == 'edited' && !github.event.changes.base &&
+  (github.event.changes.title || github.event.changes.body) && 'metadata' || 'validate',
+  github.sha, github.event.pull_request.title) }}
+
+# Git 规则见 docs/GIT-WORKFLOW.md，规则变更时同步核对 .githooks/pre-push。
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: >-
+    branch-policy-${{ github.event.action == 'edited' && !github.event.changes.base &&
+    (github.event.changes.title || github.event.changes.body) && 'metadata-' || '' }}${{
+    github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  branch-policy:
+    name: >-
+      ${{ github.event.action == 'edited' && github.event.pull_request.state == 'closed' &&
+      !github.event.changes.base && (github.event.changes.title || github.event.changes.body) &&
+      'Branch policy skipped for closed PR' || format('branch-policy ({0})', github.base_ref) }}
+    if: >-
+      github.event.action != 'edited' || github.event.pull_request.state != 'closed' ||
+      github.event.changes.base || !(github.event.changes.title || github.event.changes.body)
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event.action == 'edited' && 15 || 5 }}
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Reuse branch policy for the same PR merge commit
+        id: previous
+        if: >-
+          github.event.action == 'edited' && !github.event.changes.base &&
+          (github.event.changes.title || github.event.changes.body)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_NAME: branch-policy (${{ github.base_ref }})
+        run: bash scripts/reuse-pr-check.sh branch-policy.yml "$CHECK_NAME"
+      - name: Check PR source and hotfix history
+        if: steps.previous.outputs.reused != 'true'
+        shell: bash
+        env:
+          PR_BASE: ${{ github.base_ref }}
+          PR_HEAD: ${{ github.head_ref }}
+          PR_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BRANCH_POLICY_TOKEN: ${{ github.token }}
+        run: bash scripts/check-branch-policy.sh

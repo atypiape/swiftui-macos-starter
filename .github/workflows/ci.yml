@@ -1,0 +1,93 @@
+name: CI
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('[PR #{0}] [{1} {2}] {3}', github.event.number,
+  github.event.action == 'edited' && !github.event.changes.base &&
+  (github.event.changes.title || github.event.changes.body) && 'metadata' || 'validate',
+  github.sha, github.event.pull_request.title) || '' }}
+
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: >-
+    ci-${{ github.event.action == 'edited' && !github.event.changes.base &&
+    (github.event.changes.title || github.event.changes.body) && 'metadata-' || '' }}${{
+    github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  repository-checks:
+    name: >-
+      ${{ github.event.action == 'edited' && github.event.pull_request.state == 'closed' &&
+      !github.event.changes.base && (github.event.changes.title || github.event.changes.body) &&
+      'Repository checks skipped for closed PR' || 'Repository checks' }}
+    if: >-
+      github.event.action != 'edited' || github.event.pull_request.state != 'closed' ||
+      github.event.changes.base || !(github.event.changes.title || github.event.changes.body)
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event.action == 'edited' && 15 || 5 }}
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: >-
+          github.event.action == 'edited' && !github.event.changes.base &&
+          (github.event.changes.title || github.event.changes.body)
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: .ci-base
+      - name: Reuse checks for the same PR merge commit
+        id: previous
+        if: >-
+          github.event.action == 'edited' && !github.event.changes.base &&
+          (github.event.changes.title || github.event.changes.body)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .ci-base/scripts/reuse-pr-check.sh ci.yml 'Repository checks'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.previous.outputs.reused != 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit public Git identities
+        if: steps.previous.outputs.reused != 'true' && github.event.repository.private == false
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          auditor=scripts/audit-project.py
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+            trusted=$(mktemp -d)
+            trap 'rm -rf -- "$trusted"' EXIT
+            for file in audit-project.py template_support.py; do
+              git --no-replace-objects show "$BASE_SHA:scripts/$file" > "$trusted/$file"
+            done
+            auditor="$trusted/audit-project.py"
+          fi
+          python3 -B "$auditor" --root "$GITHUB_WORKSPACE" --identities-only --ref HEAD
+      - name: Check Git diff
+        if: steps.previous.outputs.reused != 'true'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base=$(git rev-parse HEAD^1)
+          elif [[ "$BEFORE_SHA" =~ ^0{40}$ ]]; then
+            base=$(git hash-object -t tree -w --stdin </dev/null)
+          else
+            base="$BEFORE_SHA"
+          fi
+          git diff --check "$base" HEAD --
+      - name: Run repository tests
+        if: steps.previous.outputs.reused != 'true'
+        run: bash scripts/test.sh

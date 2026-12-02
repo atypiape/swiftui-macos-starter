@@ -1,0 +1,138 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1870000000000000000001B /* StarterApp.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000001; };
+		A1870000000000000000001C /* AppPreferences.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000002; };
+		A1870000000000000000001D /* Views.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000003; };
+		A1870000000000000000001E /* Gallery.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000004; };
+		A1870000000000000000001F /* Capture.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000005; };
+		A18700000000000000000022 /* Localizable.xcstrings */ = {isa = PBXBuildFile; fileRef = A18700000000000000000006; };
+		A18700000000000000000024 /* PreferencesTests.swift */ = {isa = PBXBuildFile; fileRef = A18700000000000000000007; };
+		A187000000000000000000F1 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = A187000000000000000000F2; };
+		A187000000000000000000F3 /* InfoPlist.xcstrings */ = {isa = PBXBuildFile; fileRef = A187000000000000000000F4; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A18700000000000000000010 = {isa = PBXContainerItemProxy; containerPortal = A18799990000000000000000; proxyType = 1; remoteGlobalIDString = 24AE19C04B1A2F7AD5B9359E; remoteInfo = StarterApp; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A18700000000000000000001 /* StarterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StarterApp.swift"; sourceTree = "<group>"; };
+		A18700000000000000000002 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppPreferences.swift"; sourceTree = "<group>"; };
+		A18700000000000000000003 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views.swift"; sourceTree = "<group>"; };
+		A18700000000000000000004 /* Gallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gallery.swift"; sourceTree = "<group>"; };
+		A18700000000000000000005 /* Capture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Capture.swift"; sourceTree = "<group>"; };
+		A18700000000000000000006 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Localizable.xcstrings"; sourceTree = "<group>"; };
+		A18700000000000000000007 /* PreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PreferencesTests.swift"; sourceTree = "<group>"; };
+		A18700000000000000000008 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "App.xcconfig"; sourceTree = "<group>"; };
+		A1870000000000000000000C /* StarterApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "StarterApp.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1870000000000000000000D /* StarterAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "StarterAppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A187000000000000000000F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A187000000000000000000F4 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A18700000000000000000021 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A18700000000000000000026 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A18700000000000000000009 /* StarterApp */ = {isa = PBXGroup; children = (A18700000000000000000001, A18700000000000000000002, A18700000000000000000003, A18700000000000000000004, A18700000000000000000005, A18700000000000000000006, A187000000000000000000F2, A187000000000000000000F4,); sourceTree = "<group>"; path = "StarterApp"; };
+		A1870000000000000000000A /* StarterAppTests */ = {isa = PBXGroup; children = (A18700000000000000000007,); sourceTree = "<group>"; path = "StarterAppTests"; };
+		A1870000000000000000000B /* Config */ = {isa = PBXGroup; children = (A18700000000000000000008,); sourceTree = "<group>"; path = "Config"; };
+		A1870000000000000000000E /* Products */ = {isa = PBXGroup; children = (A1870000000000000000000C, A1870000000000000000000D,); name = Products; sourceTree = "<group>"; };
+		A1870000000000000000000F /* Root */ = {isa = PBXGroup; children = (A18700000000000000000009, A1870000000000000000000A, A1870000000000000000000B, A1870000000000000000000E,); sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		24AE19C04B1A2F7AD5B9359E /* StarterApp */ = {isa = PBXNativeTarget; buildConfigurationList = A18700000000000000000017; buildPhases = (A18700000000000000000020, A18700000000000000000021, A18700000000000000000023,); buildRules = (); dependencies = (); name = StarterApp; productName = StarterApp; productReference = A1870000000000000000000C; productType = "com.apple.product-type.application"; };
+		A9A28AACD7A0DFE4BEB7EA1F /* StarterAppTests */ = {isa = PBXNativeTarget; buildConfigurationList = A1870000000000000000001A; buildPhases = (A18700000000000000000025, A18700000000000000000026,); buildRules = (); dependencies = (A18700000000000000000011,); name = StarterAppTests; productName = StarterAppTests; productReference = A1870000000000000000000D; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A18799990000000000000000 /* Project object */ = {isa = PBXProject; attributes = { LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { A9A28AACD7A0DFE4BEB7EA1F = {TestTargetID = 24AE19C04B1A2F7AD5B9359E;}; }; }; buildConfigurationList = A18700000000000000000014; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, "zh-Hans", Base, ); mainGroup = A1870000000000000000000F; productRefGroup = A1870000000000000000000E; projectDirPath = ""; projectRoot = ""; targets = (24AE19C04B1A2F7AD5B9359E, A9A28AACD7A0DFE4BEB7EA1F,); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A18700000000000000000023 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A18700000000000000000022, A187000000000000000000F1, A187000000000000000000F3,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A18700000000000000000020 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A1870000000000000000001B, A1870000000000000000001C, A1870000000000000000001D, A1870000000000000000001E, A1870000000000000000001F,); runOnlyForDeploymentPostprocessing = 0; };
+		A18700000000000000000025 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A18700000000000000000024,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A18700000000000000000011 = {isa = PBXTargetDependency; target = 24AE19C04B1A2F7AD5B9359E; targetProxy = A18700000000000000000010; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A18700000000000000000012 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				SDKROOT = "macosx";
+				SUPPORTED_PLATFORMS = "macosx";
+				SWIFT_VERSION = "6.0";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ONLY_ACTIVE_ARCH = "YES";
+			}; name = Debug; baseConfigurationReference = A18700000000000000000008; };
+		A18700000000000000000013 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				SDKROOT = "macosx";
+				SUPPORTED_PLATFORMS = "macosx";
+				SWIFT_VERSION = "6.0";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			}; name = Release; baseConfigurationReference = A18700000000000000000008; };
+		A18700000000000000000015 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "StarterApp";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(STARTER_BUNDLE_IDENTIFIER)";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Starter App";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			}; name = Debug; };
+		A18700000000000000000016 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "StarterApp";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(STARTER_BUNDLE_IDENTIFIER)";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Starter App";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				EXCLUDED_SOURCE_FILE_NAMES = "Capture.swift Gallery.swift";
+			}; name = Release; };
+		A18700000000000000000018 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "StarterAppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(STARTER_BUNDLE_IDENTIFIER).tests";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StarterApp.app/Contents/MacOS/StarterApp";
+				GENERATE_INFOPLIST_FILE = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+			}; name = Debug; };
+		A18700000000000000000019 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "StarterAppTests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(STARTER_BUNDLE_IDENTIFIER).tests";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StarterApp.app/Contents/MacOS/StarterApp";
+				GENERATE_INFOPLIST_FILE = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A18700000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (A18700000000000000000012, A18700000000000000000013,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A18700000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (A18700000000000000000015, A18700000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1870000000000000000001A = {isa = XCConfigurationList; buildConfigurations = (A18700000000000000000018, A18700000000000000000019,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A18799990000000000000000;
+}

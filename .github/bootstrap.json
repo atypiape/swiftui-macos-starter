@@ -1,0 +1,76 @@
+{
+  "visibility": {
+    "default": "private",
+    "private_plans": ["pro", "team", "enterprise", "enterprise_cloud"],
+    "private_reviewer_plans": ["enterprise", "enterprise_cloud"]
+  },
+  "repository": {
+    "has_issues": true,
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": false,
+    "delete_branch_on_merge": true
+  },
+  "labels": [
+    {
+      "name": "task:ready",
+      "color": "0E8A16",
+      "description": "已批准，允许 AI Agent 领取"
+    },
+    {
+      "name": "task:working",
+      "color": "0052CC",
+      "description": "AI Agent 正在处理"
+    },
+    {
+      "name": "task:review",
+      "color": "D4C5F9",
+      "description": "已创建 PR，等待 CI/合并"
+    },
+    {
+      "name": "task:blocked",
+      "color": "B60205",
+      "description": "遇到问题，需要人工处理"
+    }
+  ],
+  "actions_app_id": 15368,
+  "workflow_permissions": {
+    "default_workflow_permissions": "read",
+    "can_approve_pull_request_reviews": false
+  },
+  "required_checks": {
+    "common": [
+      "Repository checks"
+    ],
+    "macos": [
+      "Repository checks",
+      "macOS build and test"
+    ]
+  },
+  "branches": {
+    "main": {
+      "methods": [
+        "merge",
+        "squash"
+      ],
+      "strict": false
+    },
+    "dev": {
+      "methods": [
+        "squash"
+      ],
+      "strict": true
+    }
+  },
+  "release": {
+    "environment": "release",
+    "ref": "main",
+    "authorization": "manual-owner"
+  },
+  "project_status": [
+    "Backlog",
+    "Selected",
+    "In Progress",
+    "Done"
+  ]
+}

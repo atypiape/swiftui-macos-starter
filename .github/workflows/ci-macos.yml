@@ -1,0 +1,78 @@
+name: macOS CI
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('[PR #{0}] [{1} {2}] {3}', github.event.number,
+  github.event.action == 'edited' && !github.event.changes.base &&
+  (github.event.changes.title || github.event.changes.body) && 'metadata' || 'validate',
+  github.sha, github.event.pull_request.title) || '' }}
+
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: >-
+    macos-ci-${{ github.event.action == 'edited' && !github.event.changes.base &&
+    (github.event.changes.title || github.event.changes.body) && 'metadata-' || '' }}${{
+    github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: >-
+      ${{ github.event.action == 'edited' && github.event.pull_request.state == 'closed' &&
+      !github.event.changes.base && (github.event.changes.title || github.event.changes.body) &&
+      'macOS verification skipped for closed PR' || 'macOS build and test' }}
+    if: >-
+      github.event.action != 'edited' || github.event.pull_request.state != 'closed' ||
+      github.event.changes.base || !(github.event.changes.title || github.event.changes.body)
+    runs-on: ${{ vars.MACOS_CI_RUNNER || 'macos-15' }}
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: >-
+          github.event.action == 'edited' && !github.event.changes.base &&
+          (github.event.changes.title || github.event.changes.body)
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: .ci-base
+      - name: Reuse macOS verification for the same PR merge commit
+        id: previous
+        if: >-
+          github.event.action == 'edited' && !github.event.changes.base &&
+          (github.event.changes.title || github.event.changes.body)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .ci-base/scripts/reuse-pr-check.sh ci-macos.yml 'macOS build and test'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.previous.outputs.reused != 'true'
+        with:
+          persist-credentials: false
+      - name: Run XCTest and verify the Universal DMG
+        id: verify
+        if: steps.previous.outputs.reused != 'true'
+        env:
+          DEVELOPER_DIR: >-
+            ${{ vars.MACOS_DEVELOPER_DIR ||
+            ((vars.MACOS_CI_RUNNER || 'macos-15') == 'macos-15' &&
+            '/Applications/Xcode_26.3.app/Contents/Developer') || '' }}
+        run: bash scripts/verify.sh --stack-only
+      - name: Upload verified candidate
+        if: steps.previous.outputs.reused != 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: StarterApp-universal-${{ github.run_attempt }}
+          path: |
+            ${{ steps.verify.outputs.dmg }}
+            ${{ steps.verify.outputs.dmg }}.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14

@@ -7,3 +7,5 @@
 - [初始化契约](docs/BOOTSTRAP.md)定义本地生成、GitHub 设置、Rulesets 和回读。[公开与发布审计](docs/PUBLIC-RELEASE-AUDIT.md)及[发布流程](docs/RELEASE-TEMPLATE.md)定义公开门禁。
 
 按需启用 [GSD](docs/GSD.md) 或 [Issue 定时队列](optional/issue-queue/AUTOMATION.md)。GitHub Projects 用于跟踪进度。
+
+发布验收以实际合入的 main 提交为准。
